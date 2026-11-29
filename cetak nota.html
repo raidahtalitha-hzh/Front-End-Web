@@ -1121,6 +1121,134 @@
     });
   }
 })();
+
+(function () {
+  const tbodyEl = document.querySelector("table tbody");
+  if (!tbodyEl) return;
+
+  // Data barang per kode resi agar Jenis Barang ikut berubah sesuai baris yang diklik
+  const infoBarangMap = {
+    "SRV-536682": "Printer",
+    "SRV-126789": "Monitor",
+    "SRV-362817": "Tablet",
+    "SRV-871730": "Kamera",
+    "SRV-873670": "PC Desktop",
+    "SRV-204119": "Laptop",
+    "SRV-498231": "Smartphone",
+    "SRV-612045": "Televisi",
+    "SRV-739182": "AC",
+    "SRV-854920": "Printer",
+    "SRV-910234": "Laptop",
+    "SRV-945112": "Smartphone",
+    "SRV-978341": "Monitor",
+    "SRV-102948": "Tablet",
+    "SRV-115829": "PC Desktop",
+    "SRV-129401": "Laptop",
+    "SRV-140293": "AC",
+    "SRV-158374": "Smartphone",
+    "SRV-167492": "Televisi",
+    "SRV-179204": "Printer",
+    "SRV-184520": "Monitor",
+    "SRV-195831": "Laptop",
+    "SRV-208412": "Tablet",
+    "SRV-219743": "Smartphone",
+    "SRV-231094": "PC Desktop",
+    "SRV-245118": "Laptop",
+    "SRV-258932": "AC",
+    "SRV-269405": "Printer",
+    "SRV-281760": "Televisi",
+    "SRV-294811": "Monitor"
+  };
+
+  function perbaruiPreviewNota(detail) {
+    // Cari elemen pada kartu preview nota berdasarkan label atau id/class yang umum dipakai
+    const semuaBarisInfo = Array.from(document.querySelectorAll("div, p, li, tr"));
+
+    semuaBarisInfo.forEach(function (el) {
+      // Hindari mengambil kontainer besar
+      if (el.children.length > 3) return;
+      const teks = (el.textContent || "").replace(/\s+/g, " ").trim();
+
+      if (/no\.?\s*resi\s*:/i.test(teks) && teks.length < 80) {
+        sisiKananUpdate(el, detail.resi);
+      } else if (/nama\s*pelanggan\s*:/i.test(teks) && teks.length < 80) {
+        sisiKananUpdate(el, detail.nama);
+      } else if (/jenis\s*barang\s*:/i.test(teks) && teks.length < 80) {
+        sisiKananUpdate(el, detail.barang);
+      } else if (/tanggal\s*masuk\s*:/i.test(teks) && teks.length < 80) {
+        sisiKananUpdate(el, detail.tanggal);
+      } else if (/^status\s*:/i.test(teks) && teks.length < 80) {
+        sisiKananUpdate(el, detail.status);
+      }
+    });
+
+    // Fallback jika elemen preview memakai id atau data-preview
+    const byIdResi = document.getElementById("previewResi") || document.querySelector("[data-preview='resi']");
+    const byIdNama = document.getElementById("previewNama") || document.querySelector("[data-preview='nama']");
+    const byIdBarang = document.getElementById("previewBarang") || document.querySelector("[data-preview='barang']");
+    const byIdTanggal = document.getElementById("previewTanggal") || document.querySelector("[data-preview='tanggal']");
+    const byIdStatus = document.getElementById("previewStatus") || document.querySelector("[data-preview='status']");
+
+    if (byIdResi) byIdResi.textContent = detail.resi;
+    if (byIdNama) byIdNama.textContent = detail.nama;
+    if (byIdBarang) byIdBarang.textContent = detail.barang;
+    if (byIdTanggal) byIdTanggal.textContent = detail.tanggal;
+    if (byIdStatus) byIdStatus.textContent = detail.status;
+  }
+
+  function sisiKananUpdate(el, nilaiBaru) {
+    // Jika di dalam elemen ada anak terakhir (seperti <span> atau <td>), update anak terakhirnya
+    if (el.lastElementChild && el.children.length >= 1) {
+      el.lastElementChild.textContent = nilaiBaru;
+      return;
+    }
+
+    // Jika memakai pemisah ":" di teks langsung
+    const idxTitikDua = el.textContent.indexOf(":");
+    if (idxTitikDua !== -1) {
+      const labelBagian = el.textContent.slice(0, idxTitikDua + 1);
+      el.textContent = labelBagian + " " + nilaiBaru;
+    }
+  }
+
+  // Pastikan ikon print bisa diklik dan pointer berubah jadi tangan
+  function aktifkanCursorPrint() {
+    tbodyEl.querySelectorAll("i.fa-print, svg, button").forEach(function (ikon) {
+      ikon.style.cursor = "pointer";
+      ikon.style.pointerEvents = "auto";
+    });
+  }
+
+  aktifkanCursorPrint();
+
+  const observer = new MutationObserver(aktifkanCursorPrint);
+  observer.observe(tbodyEl, { childList: true, subtree: true });
+
+  tbodyEl.addEventListener("click", function (e) {
+    const pemicu = e.target.closest("i.fa-print, .fa-print, button, td:last-child");
+    if (!pemicu) return;
+
+    const tr = pemicu.closest("tr");
+    if (!tr) return;
+
+    const sel = tr.querySelectorAll("td");
+    if (sel.length < 5) return;
+
+    const resi = sel[1].textContent.trim();
+    const nama = sel[2].textContent.trim();
+    const tanggal = sel[3].textContent.trim();
+    const status = sel[4].textContent.trim();
+    const barang = infoBarangMap[resi] || "Laptop";
+
+    perbaruiPreviewNota({
+      resi: resi,
+      nama: nama,
+      barang: barang,
+      tanggal: tanggal,
+      status: status
+    });
+  });
+})();
   </script>
 </body>
 </html>
