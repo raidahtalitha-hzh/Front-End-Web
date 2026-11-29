@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pengaturan - Si Perbaiki</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     * {
       box-sizing: border-box;
@@ -610,6 +609,62 @@
         text-align: center;
       }
     }
+
+    .icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff; /* Warna default putih untuk topbar */
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  vertical-align: middle;
+}
+
+/* Khusus ikon di dalam tombol tema (warna mengikuti teks tombol) */
+.theme-btn .icon {
+  background-color: #1e293b; 
+}
+.theme-btn.active .icon {
+  background-color: #1d4ed8;
+}
+
+/* 1. Ikon Search */
+.icon-search {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+}
+
+/* 2. Ikon Lonceng (Bell) */
+.icon-bell {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z'/%3E%3C/svg%3E");
+}
+
+/* 3. Ikon Profil User */
+.icon-user-circle {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'/%3E%3C/svg%3E");
+}
+
+.icon-sun {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z'/%3E%3C/svg%3E");
+}
+
+/* 5. Ikon Moon (Gelap) */
+.icon-moon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.3 2c-5.5 0-10 4.5-10 10s4.5 10 10 10c1.4 0 2.8-.3 4.1-.9-3.2-1.3-5.4-4.5-5.4-8.1s2.2-6.8 5.4-8.1c-1.3-.6-2.7-.9-4.1-.9z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.3 2c-5.5 0-10 4.5-10 10s4.5 10 10 10c1.4 0 2.8-.3 4.1-.9-3.2-1.3-5.4-4.5-5.4-8.1s2.2-6.8 5.4-8.1c-1.3-.6-2.7-.9-4.1-.9z'/%3E%3C/svg%3E");
+}
+
+.icon-download {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z'/%3E%3C/svg%3E");
+}
   </style>
 </head>
 <body>
@@ -620,21 +675,19 @@
         src="logo.png"
         alt="Logo Si Perbaiki"
         class="navbar-logo"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
       >
-      <i class="fa-solid fa-screwdriver-wrench brand-icon" style="display: none;"></i>
       <span>Si Perbaiki</span>
     </a>
 
     <div class="search-box">
-      <i class="fa-solid fa-magnifying-glass"></i>
+      <span class="icon icon-search" style="background-color: #94a3b8; width: 16px; height: 16px; margin-right: 8px;"></span>
       <input type="text" id="menuSearchInput" placeholder="Cari menu (contoh: Menu, Nota, Keuangan, Pengaturan)...">
     </div>
 
     <div class="topbar-right">
-      <i class="fa-solid fa-bell" title="Notifikasi"></i>
+      <span class="icon icon-bell topbar-icon" title="Notifikasi"></span>
       <div class="admin-profile">
-        <i class="fa-solid fa-circle-user"></i>
+        <span class="icon icon-user-circle topbar-icon"></span>
         <span id="adminNameTop">Admin</span>
       </div>
     </div>
@@ -668,13 +721,13 @@
             <div class="company-layout">
               <div class="photo-upload-col">
                 <div class="company-logo-preview" id="companyLogoBox">
-                  <i class="fa-solid fa-screwdriver-wrench" id="companyDefaultIcon"></i>
-                  <img id="companyPhotoImg" src="" alt="Foto Profil Perusahaan" style="display:none;">
+                <!-- Hapus atau kosongkan tag icon default di sini jika mau langsung pakai foto -->
+                <img id="companyPhotoImg" src="logo.png" alt="Foto Profil Perusahaan" style="display:none; width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
                 </div>
                 <input type="file" id="inputFotoPerusahaan" accept="image/*" style="display:none;">
                 <button type="button" class="btn-unduh-foto" id="btnUploadPerusahaan">
                   <span>Unduh</span>
-                  <i class="fa-solid fa-download"></i>
+                  <span class="icon icon-download" style="width: 14px; height: 14px;"></span>
                 </button>
               </div>
 
@@ -700,6 +753,7 @@
           </div>
 
           <!-- Akun Administrator + Tambah Foto -->
+          <!-- Akun Administrator + Tambah Foto -->
           <div class="panel-box">
             <h2 class="panel-title">Akun Administrator</h2>
             <div class="admin-layout">
@@ -724,13 +778,12 @@
 
               <div class="photo-upload-col">
                 <div class="admin-photo-preview" id="adminPhotoBox">
-                  <i class="fa-solid fa-user" id="adminDefaultIcon"></i>
-                  <img id="adminPhotoImg" src="" alt="Foto Profil Admin" style="display:none;">
+                  <img id="adminPhotoImg" src="ian.jpg" alt="Foto Profil Admin" style="display:none; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                 </div>
                 <input type="file" id="inputFotoAdmin" accept="image/*" style="display:none;">
                 <button type="button" class="btn-unduh-foto" id="btnUploadAdmin">
                   <span>Unduh</span>
-                  <i class="fa-solid fa-download"></i>
+                  <span class="icon icon-download" style="width: 14px; height: 14px;"></span>
                 </button>
               </div>
             </div>
@@ -823,11 +876,11 @@
             <h2 class="panel-title">Pengaturan Tampilan</h2>
             <div class="theme-cards">
               <button type="button" class="theme-btn active" data-theme="Terang">
-                <i class="fa-regular fa-sun"></i>
+                <span class="icon icon-sun" style="width: 22px; height: 22px;"></span>
                 <span>Terang</span>
               </button>
               <button type="button" class="theme-btn" data-theme="Gelap">
-                <i class="fa-solid fa-moon"></i>
+                <span class="icon icon-moon" style="width: 22px; height: 22px;"></span>
                 <span>Gelap</span>
               </button>
             </div>
@@ -910,29 +963,25 @@
     const btnUploadPerusahaan = document.getElementById("btnUploadPerusahaan");
     const inputFotoPerusahaan = document.getElementById("inputFotoPerusahaan");
     const companyPhotoImg = document.getElementById("companyPhotoImg");
-    const companyDefaultIcon = document.getElementById("companyDefaultIcon");
 
     const btnUploadAdmin = document.getElementById("btnUploadAdmin");
     const inputFotoAdmin = document.getElementById("inputFotoAdmin");
     const adminPhotoImg = document.getElementById("adminPhotoImg");
-    const adminDefaultIcon = document.getElementById("adminDefaultIcon");
     const saveStatus = document.getElementById("saveStatus");
 
-    function tampilkanFoto(imgEl, iconEl, dataUrl) {
-      if (!dataUrl) return;
-      imgEl.src = dataUrl;
-      imgEl.style.display = "block";
-      iconEl.style.display = "none";
-    }
-
+    // Tampilkan foto default atau foto yang tersimpan di localStorage
     const fotoPerusahaanTersimpan = localStorage.getItem("siPerbaikiFotoPerusahaan");
     const fotoAdminTersimpan = localStorage.getItem("siPerbaikiFotoAdmin");
+
     if (fotoPerusahaanTersimpan) {
-      tampilkanFoto(companyPhotoImg, companyDefaultIcon, fotoPerusahaanTersimpan);
+      companyPhotoImg.src = fotoPerusahaanTersimpan;
     }
+    companyPhotoImg.style.display = "block";
+
     if (fotoAdminTersimpan) {
-      tampilkanFoto(adminPhotoImg, adminDefaultIcon, fotoAdminTersimpan);
+      adminPhotoImg.src = fotoAdminTersimpan;
     }
+    adminPhotoImg.style.display = "block";
 
     btnUploadPerusahaan.addEventListener("click", function () {
       inputFotoPerusahaan.click();
@@ -943,7 +992,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
-        tampilkanFoto(companyPhotoImg, companyDefaultIcon, e.target.result);
+        companyPhotoImg.src = e.target.result;
         localStorage.setItem("siPerbaikiFotoPerusahaan", e.target.result);
         saveStatus.textContent = "Foto profil perusahaan diperbarui.";
       };
@@ -959,7 +1008,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
-        tampilkanFoto(adminPhotoImg, adminDefaultIcon, e.target.result);
+        adminPhotoImg.src = e.target.result;
         localStorage.setItem("siPerbaikiFotoAdmin", e.target.result);
         saveStatus.textContent = "Foto profil admin diperbarui.";
       };

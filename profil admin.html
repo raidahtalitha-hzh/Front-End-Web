@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profil Admin - Si Perbaiki</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     * {
       box-sizing: border-box;
@@ -54,12 +53,6 @@
       flex-shrink: 0;
     }
 
-    .brand-icon {
-      font-size: 18px;
-      color: #60a5fa;
-      flex-shrink: 0;
-    }
-
     .search-box {
       flex: 1;
       max-width: 420px;
@@ -69,11 +62,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .search-box i {
-      color: #64748b;
-      font-size: 13px;
     }
 
     .search-box input {
@@ -110,7 +98,7 @@
       overflow-x: hidden;
     }
 
-    /* Sidebar Samping Seperti Gambar Kedua */
+    /* Sidebar Samping */
     .sidebar {
       width: 220px;
       background-color: #000c66;
@@ -211,7 +199,6 @@
       align-items: center;
       justify-content: center;
       color: #475569;
-      font-size: 42px;
     }
 
     .avatar-circle-wrap img {
@@ -275,7 +262,7 @@
       font-size: 13px;
     }
 
-    /* Grid Bawah: Kiri Informasi Pribadi, Kanan Informasi Akun & Aktivitas Terakhir */
+    /* Grid Bawah */
     .profile-grid {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
@@ -468,12 +455,41 @@
       color: #475569;
     }
 
+    /* Definisi Mask-Image SVG Icon yang Sama dengan Pengaturan */
+    .icon {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background-color: #ffffff;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      vertical-align: middle;
+    }
+
+    .icon-search {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+    }
+
+    .icon-bell {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z'/%3E%3C/svg%3E");
+    }
+
+    .icon-user-circle {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'/%3E%3C/svg%3E");
+    }
+
     /* Responsif */
     @media (max-width: 1060px) {
       .profile-grid {
         grid-template-columns: 1fr;
       }
-
       .banner-quote {
         margin-left: 0;
         text-align: left;
@@ -487,21 +503,17 @@
         padding: 10px 16px;
         gap: 10px;
       }
-
       .brand-box {
         min-width: auto;
       }
-
       .search-box {
         order: 3;
         max-width: 100%;
         width: 100%;
       }
-
       .dashboard-wrapper {
         flex-direction: column;
       }
-
       .sidebar {
         width: 100%;
         padding: 8px 12px;
@@ -509,20 +521,16 @@
         flex-wrap: wrap;
         gap: 6px;
       }
-
       .nav-item {
         padding: 8px 12px;
         border-radius: 6px;
       }
-
       .content-area {
         padding: 18px 16px;
       }
-
       .personal-form-grid {
         grid-template-columns: 1fr;
       }
-
       .footer {
         flex-direction: column;
         gap: 6px;
@@ -539,21 +547,19 @@
         src="logo.png"
         alt="Logo Si Perbaiki"
         class="navbar-logo"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
       >
-      <i class="fa-solid fa-screwdriver-wrench brand-icon" style="display: none;"></i>
       <span>Si Perbaiki</span>
     </a>
 
     <div class="search-box">
-      <i class="fa-solid fa-magnifying-glass"></i>
+      <span class="icon icon-search" style="background-color: #94a3b8; width: 16px; height: 16px; margin-right: 8px;"></span>
       <input type="text" id="menuSearchInput" placeholder="Cari menu (contoh: Menu, Nota, Keuangan, Profil)...">
     </div>
 
     <div class="topbar-right">
-      <i class="fa-solid fa-bell" title="Notifikasi"></i>
+      <span class="icon icon-bell topbar-icon" title="Notifikasi" style="cursor: pointer;"></span>
       <div class="admin-profile">
-        <i class="fa-solid fa-circle-user"></i>
+        <span class="icon icon-user-circle topbar-icon"></span>
         <span id="adminNameTop">Admin</span>
       </div>
     </div>
@@ -582,7 +588,7 @@
       <section class="profile-banner">
         <div class="banner-left">
           <div class="avatar-circle-wrap" id="avatarCircleBtn" title="Klik untuk ganti foto profil">
-            <i class="fa-solid fa-user" id="bannerDefaultIcon"></i>
+            <span class="icon icon-user-circle" id="bannerDefaultIcon" style="width: 52px; height: 52px; color: #475569;"></span>
             <img id="bannerPhotoImg" src="" alt="Foto Admin" style="display: none;">
             <span class="avatar-overlay">Ganti Foto</span>
           </div>
