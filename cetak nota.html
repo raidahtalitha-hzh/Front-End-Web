@@ -970,6 +970,157 @@
   renderTabel(1);
   renderTombolPagination();
 })();
+
+(function () {
+  const tbodyEl = document.querySelector("table tbody");
+  const paginationEl = document.querySelector(".pagination");
+  if (!tbodyEl) return;
+
+  // Cari input teks, input tanggal, dan tombol Cari secara otomatis di halaman
+  const inputCari =
+    document.querySelector('input[type="text"]:not(#menuSearchInput)') ||
+    document.querySelector('input[type="search"]');
+  const inputTanggal = document.querySelector('input[type="date"]');
+
+  const semuaTombol = Array.from(document.querySelectorAll("button, input[type='button'], input[type='submit']"));
+  const tombolCari = semuaTombol.find(function (btn) {
+    const teks = (btn.textContent || btn.value || "").trim().toLowerCase();
+    return teks === "cari" || teks.includes("cari");
+  });
+
+  if (!tombolCari) return;
+
+  // Jika ada <form> pembungkusnya, cegah reload halaman saat submit
+  const formInduk = tombolCari.closest("form");
+  if (formInduk) {
+    formInduk.addEventListener("submit", function (e) {
+      e.preventDefault();
+      jalankanFilter();
+    });
+  }
+
+  // Samakan format tanggal ke YYYY-MM-DD agar cocok dengan <input type="date">
+  function normalisasiTanggal(tglStr) {
+    if (!tglStr) return "";
+    const bersih = String(tglStr).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(bersih)) return bersih;
+
+    const bagian = bersih.split(/[\/\-]/);
+    if (bagian.length === 3) {
+      let hari = bagian[0].padStart(2, "0");
+      let bulan = bagian[1].padStart(2, "0");
+      let tahun = bagian[2];
+      if (tahun.length === 2) {
+        tahun = "20" + tahun;
+      }
+      return tahun + "-" + bulan + "-" + hari;
+    }
+    return bersih;
+  }
+
+  function badgeStatus(status) {
+    const s = String(status || "").toLowerCase();
+    if (s.includes("selesai")) {
+      return '<span style="background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;display:inline-block;">Selesai</span>';
+    }
+    if (s.includes("proses")) {
+      return '<span style="background:#fef3c7;color:#b45309;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;display:inline-block;">Proses</span>';
+    }
+    return '<span style="background:#fee2e2;color:#b91c1c;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;display:inline-block;">Menunggu</span>';
+  }
+
+  // Ambil sumber data dari dataNota jika tersedia, atau baca baris yang sedang ada di tabel
+  function ambilSumberData() {
+    if (typeof dataNota !== "undefined" && Array.isArray(dataNota) && dataNota.length > 0) {
+      return dataNota;
+    }
+    return Array.from(tbodyEl.querySelectorAll("tr")).map(function (tr, idx) {
+      const sel = tr.querySelectorAll("td");
+      return {
+        kode: sel[1] ? sel[1].textContent.trim() : "",
+        nama: sel[2] ? sel[2].textContent.trim() : "",
+        tanggal: sel[3] ? sel[3].textContent.trim() : "",
+        status: sel[4] ? sel[4].textContent.trim() : "",
+        noAsli: sel[0] ? sel[0].textContent.trim() : String(idx + 1)
+      };
+    });
+  }
+
+  const koleksiAwal = ambilSumberData();
+
+  function renderHasilFilter(hasil) {
+    if (hasil.length === 0) {
+      tbodyEl.innerHTML =
+        '<tr><td colspan="6" style="text-align:center;padding:16px;color:#64748b;">Data nota tidak ditemukan.</td></tr>';
+      if (paginationEl) paginationEl.style.display = "none";
+      return;
+    }
+
+    tbodyEl.innerHTML = hasil
+      .map(function (row, idx) {
+        return (
+          "<tr>" +
+            "<td>" + (row.noAsli || idx + 1) + "</td>" +
+            "<td>" + (row.kode || "") + "</td>" +
+            "<td>" + (row.nama || "") + "</td>" +
+            "<td>" + (row.tanggal || "") + "</td>" +
+            "<td>" + badgeStatus(row.status) + "</td>" +
+            '<td><i class="fa-solid fa-print" style="cursor:pointer;"></i></td>' +
+          "</tr>"
+        );
+      })
+      .join("");
+  }
+
+  function jalankanFilter() {
+    const kata = inputCari ? inputCari.value.trim().toLowerCase() : "";
+    const tglPilih = inputTanggal ? inputTanggal.value.trim() : "";
+
+    // Jika keduanya kosong, kembalikan ke tampilan halaman 1 normal
+    if (!kata && !tglPilih) {
+      if (paginationEl) paginationEl.style.display = "";
+      const tombolHal1 = paginationEl ? paginationEl.querySelector('[data-page="1"]') : null;
+      if (tombolHal1) {
+        tombolHal1.click();
+      } else {
+        renderHasilFilter(koleksiAwal.slice(0, 5));
+      }
+      return;
+    }
+
+    const sumber = typeof dataNota !== "undefined" && Array.isArray(dataNota) && dataNota.length > 0
+      ? dataNota
+      : koleksiAwal;
+
+    const hasil = sumber.filter(function (item) {
+      const cocokTeks =
+        !kata ||
+        String(item.nama || "").toLowerCase().includes(kata) ||
+        String(item.kode || "").toLowerCase().includes(kata);
+
+      const cocokTanggal =
+        !tglPilih || normalisasiTanggal(item.tanggal) === tglPilih;
+
+      return cocokTeks && cocokTanggal;
+    });
+
+    renderHasilFilter(hasil);
+  }
+
+  tombolCari.addEventListener("click", function (e) {
+    e.preventDefault();
+    jalankanFilter();
+  });
+
+  if (inputCari) {
+    inputCari.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        jalankanFilter();
+      }
+    });
+  }
+})();
   </script>
 </body>
 </html>
